@@ -1,0 +1,109 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclaw"
+version = "1.0.0"
+description = "A self-hosted AI assistant gateway - Python implementation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "OpenClaw Team", email = "team@openclaw.ai"}
+]
+keywords = ["ai", "assistant", "chatbot", "wechat", "gateway", "zhipu", "qwen", "deepseek"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    # Web framework
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "websockets>=12.0",
+    
+    # HTTP client
+    "httpx>=0.26.0",
+    "aiohttp>=3.9.0",
+    
+    # Data validation
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    
+    # Storage
+    "rocksdict>=0.3.0",
+    
+    # Security
+    "pyjwt>=2.8.0",
+    "passlib>=1.7.4",
+    "python-multipart>=0.0.6",
+    
+    # CLI
+    "typer>=0.9.0",
+    "rich>=13.7.0",
+    
+    # Configuration
+    "pyyaml>=6.0.1",
+    "tomli>=2.0.1;python_version<'3.11'",
+    
+    # Utilities
+    "python-dateutil>=2.8.2",
+    "aiofiles>=23.2.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=4.1.0",
+    "black>=24.1.0",
+    "isort>=5.13.0",
+    "mypy>=1.8.0",
+    "ruff>=0.1.0",
+]
+
+wechat = [
+    "wechaty>=0.10.0",
+    "wechaty-puppet>=0.4.0",
+]
+
+[project.scripts]
+openclaw = "openclaw.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/openclaw/openclaw-python"
+Documentation = "https://docs.openclaw.ai"
+Repository = "https://github.com/openclaw/openclaw-python"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openclaw*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
